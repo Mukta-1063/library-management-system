@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefWidth="600" prefHeight="400" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="library.AddBooksController">
+    <VBox spacing="15" prefWidth="600" prefHeight="400" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0" style="-fx-padding: 20;">
+        
+        <Label text="Add New Book" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2E86C1;" />
+        
+        <VBox spacing="10">
+            <Label text="Title:" />
+            <TextField fx:id="tfTitle" promptText="Enter Book Title" />
+            
+            <Label text="Author:" />
+            <TextField fx:id="tfAuthor" promptText="Enter Author Name" />
+            
+            <Label text="Year:" />
+            <TextField fx:id="tfYear" promptText="Enter Publication Year" />
+            
+            <Label text="Pages:" />
+            <TextField fx:id="tfPages" promptText="Enter Number of Pages" />
+        </VBox>
+        
+        <HBox spacing="15" style="-fx-alignment: center;">
+            <Button text="Add Book" onAction="#handleAddBook" style="-fx-background-color: #27AE60; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-pref-width: 120;" />
+            <Button text="Clear Fields" onAction="#clearFields" style="-fx-background-color: #7F8C8D; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-pref-width: 120;" />
+        </HBox>
+        
+    </VBox>
+</AnchorPane>

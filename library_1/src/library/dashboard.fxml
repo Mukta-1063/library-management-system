@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="650" prefWidth="980" style="-fx-background-color: #f0f2f5;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="library.DashboardController">
+
+    <!-- Sidebar VBox -->
+    <VBox prefWidth="220" spacing="15" style="-fx-background-color: #2D323A;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.topAnchor="0">
+        <children>
+            <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 20 0 0 20;" text="WELCOME" />
+            <Label fx:id="studentNumber_label" style="-fx-text-fill: #1f9fbc; -fx-font-size: 16px; -fx-padding: 0 0 0 20;" text="Student Number" />
+            
+            <Button fx:id="availableBooks_btn" maxWidth="180" onAction="#navButtonDesign" prefHeight="40" style="-fx-background-color: #558B2F; -fx-text-fill: white; -fx-font-weight: bold;" text="Available Books" />
+            <Button fx:id="issueBooks_btn" maxWidth="180" onAction="#navButtonDesign" prefHeight="40" style="-fx-background-color: #3686AE; -fx-text-fill: white; -fx-font-weight: bold;" text="Issue Books" />
+            <Button fx:id="returnBooks_btn" maxWidth="180" onAction="#navButtonDesign" prefHeight="40" style="-fx-background-color: #A3A3A3; -fx-text-fill: white; -fx-font-weight: bold;" text="Return Books" />
+            <Button fx:id="savedBooks_btn" maxWidth="180" onAction="#navButtonDesign" prefHeight="40" style="-fx-background-color: #795548; -fx-text-fill: white; -fx-font-weight: bold;" text="Add Books" />
+            <Button fx:id="adminstudentProfile_btn" maxWidth="180" onAction="#navButtonDesign" prefHeight="40" style="-fx-background-color: #3f51b5; -fx-text-fill: white; -fx-font-weight: bold;" text="AdminStudent Profile" />
+            
+            <Button fx:id="logout_btn" maxWidth="180" onAction="#logout" prefHeight="102.0" prefWidth="92.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="Logout" />
+        </children>
+    </VBox>
+    
+    <AnchorPane fx:id="contentPane" layoutX="200" layoutY="10" prefHeight="430" prefWidth="580" />
+
+    <!-- Top Bar -->
+    <AnchorPane layoutX="220" layoutY="0" prefHeight="70" prefWidth="760" style="-fx-background-color: #4A5568;">
+        <children>
+            <Label fx:id="currentForm_label" layoutX="20" layoutY="20" style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;" text="Available Books" />
+        </children>
+    </AnchorPane>
+
+    <!-- Main Content Area -->
+    <HBox layoutX="220" layoutY="70" prefHeight="580" prefWidth="760" spacing="15" style="-fx-padding: 15;">
+        
+        <!-- Left VBox: Available Books -->
+        <VBox prefHeight="580" prefWidth="480" spacing="12" style="-fx-background-color: white; -fx-padding: 15;">
+            <Label style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Available Books" />
+            
+            <TableView fx:id="availableBooks_table" onMouseClicked="#handleTableClick" prefHeight="320" prefWidth="460">
+    <columns>
+        <TableColumn fx:id="colId" prefWidth="50" text="ID" />
+        <TableColumn fx:id="colTitle" prefWidth="180" text="Title" />
+        <TableColumn fx:id="colAuthor" prefWidth="150" text="Author" />
+        <TableColumn fx:id="colYear" prefWidth="50" text="Year" />
+        <TableColumn fx:id="colPages" prefWidth="50" text="Pages" />
+    </columns>
+</TableView>
+
+
+
+            <GridPane hgap="15" style="-fx-padding: 10 0 0 0;" vgap="10">
+                <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="tfId" editable="false" prefWidth="140" promptText="Auto" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Title:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField fx:id="tfTitle" prefWidth="140" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <Label text="Author:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="tfAuthor" prefWidth="140" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Year:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <TextField fx:id="tfYear" prefWidth="140" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                <Label text="Pages:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="tfPages" prefWidth="140" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <columnConstraints>
+               <ColumnConstraints />
+               <ColumnConstraints />
+               <ColumnConstraints />
+               <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 10 0 0 0;">
+                <Button fx:id="insertBtn" onAction="#handleInsert" prefHeight="35" prefWidth="100" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" text="Insert" />
+                <Button fx:id="updateBtn" onAction="#handleUpdate" prefHeight="35" prefWidth="100" style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold;" text="Update" />
+                <Button fx:id="deleteBtn" onAction="#handleDelete" prefHeight="35" prefWidth="100" style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;" text="Delete" />
+            </HBox>
+        </VBox>
+
+        <!-- Right VBox: Book Details and Borrow Requests -->
+        <VBox prefHeight="580" prefWidth="260" spacing="20" style="-fx-background-color: white; -fx-padding: 15;">
+            <VBox alignment="CENTER" spacing="10">
+                <ImageView fx:id="book_imageView" fitHeight="180" fitWidth="140" />
+                <Label fx:id="bookTitle_label" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Book Title" />
+                <Label fx:id="bookAuthor_label" style="-fx-font-size: 14px;" text="Author" />
+                <Label fx:id="available_label" style="-fx-text-fill: green; -fx-font-weight: bold;" text="Available: " />
+            </VBox>
+
+            <Separator prefWidth="220" />
+
+            <HBox alignment="CENTER" spacing="10">
+                <Button fx:id="save_btn" onAction="#saveBooks" prefHeight="35" prefWidth="100" style="-fx-background-color: #8BC34A; -fx-text-fill: white; -fx-font-weight: bold;" text="Save" />
+                <Button fx:id="take_btn" onAction="#takeBook" prefHeight="35" prefWidth="100" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;" text="Take" />
+            </HBox>
+
+            <Separator prefWidth="220" />
+        </VBox>
+
+    </HBox>
+
+</AnchorPane>
